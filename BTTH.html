@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const squad = [
+            ["Nguyen Van A", 10, "FW"],
+            ["Tran Van B", 5, "MF"],
+            ["Le Van C", 2, "DF"],
+            ["Pham Van D", 12, "FW"],
+            ["Hoang Van E", 0, "GK"],
+            ["Dang Van F", 7, "MF"]
+        ];
+
+        function displaySquad() {
+            console.log("--- DANH SÁCH ĐỘI BÓNG ---");
+            squad.forEach(player => {
+                console.log(`${player[0]} (${player[2]}): ${player[1]} bàn thắng`);
+            });
+        }
+
+        function findByPlayerName(name) {
+            const result = squad.find(player => player[0].toLowerCase() === name.toLowerCase());
+
+            if (result) {
+                console.log(`=> ĐÃ TÌM THẤY: ${result[0]} - Vị trí: ${result[2]} - Bàn thắng: ${result[1]}`);
+            } else {
+                console.error(`=> LỖI: Không tìm thấy cầu thủ tên "${name}"`);
+            }
+        }
+
+        function filterByPosition(pos) {
+            const filtered = squad.filter(player => player[2] === pos.toUpperCase());
+
+            console.log(`=> KẾT QUẢ LỌC (${pos.toUpperCase()}):`);
+            if (filtered.length > 0) {
+                filtered.forEach(p => console.log(`- ${p[0]} (${p[1]} bàn)`));
+            } else {
+                console.log("- Không có cầu thủ nào ở vị trí này.");
+            }
+        }
+
+        function getTotalGoals() {
+            const total = squad.reduce((sum, player) => sum + player[1], 0);
+            console.log(`=> Tổng số bàn thắng hiện tại là: ${total} bàn`);
+            return total;
+        }
+
+        function checkPerformance() {
+            const hasZeroGoalPlayer = squad.some(player => player[1] === 0);
+            if (hasZeroGoalPlayer) {
+                console.log("=> Có cầu thủ chưa ghi bàn");
+            }
+
+            const isEveryoneScored = squad.every(player => player[1] > 0);
+            if (isEveryoneScored) {
+                console.log("=> Tất cả cầu thủ đều đã ghi bàn");
+            } else {
+                console.log("=> Vẫn còn cầu thủ chưa khai hỏa");
+            }
+        }
+
+        console.log("-- QUẢN LÝ ĐỘI BÓNG --");
+        displaySquad();          
+        findByPlayerName("Nguyen Van A"); 
+        filterByPosition("FW");  
+        getTotalGoals();         
+        checkPerformance();     
+    </script>
+</body>
+
+</html>
